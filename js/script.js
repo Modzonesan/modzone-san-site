@@ -360,7 +360,7 @@
         return '<button class="search-item" type="button" data-id="' + escapeHtml(mod.id) + '">' +
           thumb +
           '<span class="si-text"><strong>' + escapeHtml(mod.nome) + "</strong><span>" +
-          escapeHtml(categoriaPorId(mod.categoria).nome) + " · v" + escapeHtml(mod.versao) + "</span></span>" +
+          escapeHtml(categoriaPorId(mod.categoria).nome) + (mod.versao ? " · v" + escapeHtml(mod.versao) : "") + "</span></span>" +
           iconArrow +
         "</button>";
       }).join("");
@@ -456,9 +456,51 @@
   var modalConteudo = $("#modal-conteudo");
   var ultimoFoco = null;
   var modAtual = null;
+  var rotaCriadaPelaModal = false;
+  var ignorarRotaAoFechar = false;
+  var tituloOriginal = document.title;
 
-  function abrirModal(id) {
+  function slugDoMod(mod) {
+    return mod.slug || mod.id;
+  }
+
+  function baseDoSite() {
+    var base = $("base");
+    if (base && base.href) return new URL(base.href).pathname;
+
+    var caminho = window.location.pathname;
+    if (/\/index\.html$/i.test(caminho)) return caminho.slice(0, caminho.lastIndexOf("/") + 1);
+    if (caminho.charAt(caminho.length - 1) === "/") return caminho;
+    if (caminho === "/modzone-san-site") return "/modzone-san-site/";
+    return caminho.slice(0, caminho.lastIndexOf("/") + 1) || "/";
+  }
+
+  function modDaRotaAtual() {
+    var base = baseDoSite();
+    var caminho = window.location.pathname;
+    if (caminho.indexOf(base) !== 0) return null;
+
+    var slug = caminho.slice(base.length).replace(/^\/+|\/+$/g, "");
+    if (!slug || slug.indexOf("/") !== -1) return null;
+    try {
+      slug = decodeURIComponent(slug).toLowerCase();
+    } catch (e) {
+      return null;
+    }
+
+    for (var i = 0; i < mods.length; i++) {
+      if (String(slugDoMod(mods[i])).toLowerCase() === slug) return mods[i];
+    }
+    return null;
+  }
+
+  function urlDoMod(mod) {
+    return baseDoSite() + encodeURIComponent(slugDoMod(mod));
+  }
+
+  function abrirModal(id, opcoes) {
     if (!modal || !modalConteudo) return;
+    opcoes = opcoes || {};
 
     var mod = null;
     for (var i = 0; i < mods.length; i++) {
@@ -491,8 +533,19 @@
     var credito = mod.autor
       ? '<p class="modal-credit">Crédito: ' + escapeHtml(mod.autor) + "</p>"
       : "";
+    if (!opcoes.skipUrl) {
+      var url = urlDoMod(mod);
+      if (opcoes.replaceUrl) {
+        window.history.replaceState({ modId: mod.id }, "", url);
+        rotaCriadaPelaModal = false;
+      } else {
+        window.history.pushState({ modId: mod.id }, "", url);
+        rotaCriadaPelaModal = true;
+      }
+    }
     ultimoFoco = document.activeElement;
     modAtual = mod;
+    document.title = mod.nome + " — ModZone SAn";
 
     modalConteudo.innerHTML =
       '<div class="modal-card">' +
@@ -586,8 +639,7 @@
 
   function copiarLink(mod) {
     if (!mod) return;
-    var base = window.location.href.split("#")[0].split("?")[0];
-    var url = base + "?mod=" + encodeURIComponent(mod.id);
+    var url = new URL(urlDoMod(mod), window.location.href).href;
     var botao = modalConteudo ? $("[data-compartilhar]", modalConteudo) : null;
     var nota = $("#modal .modal-note");
 
@@ -647,11 +699,34 @@
 
     modal.addEventListener("close", function () {
       document.body.classList.remove("modal-open");
+      document.title = tituloOriginal;
+      if (ignorarRotaAoFechar) {
+        ignorarRotaAoFechar = false;
+      } else if (rotaCriadaPelaModal) {
+        rotaCriadaPelaModal = false;
+        window.history.back();
+      } else if (modDaRotaAtual()) {
+        window.history.replaceState({}, "", baseDoSite() + "#catalogo");
+      }
       if (ultimoFoco && typeof ultimoFoco.focus === "function") {
         ultimoFoco.focus();
       }
     });
   }
+
+  window.addEventListener("popstate", function () {
+    var mod = modDaRotaAtual();
+    if (mod) {
+      rotaCriadaPelaModal = false;
+      if (!modal.open || !modAtual || modAtual.id !== mod.id) {
+        abrirModal(mod.id, { skipUrl: true });
+      }
+    } else if (modal && modal.open) {
+      rotaCriadaPelaModal = false;
+      ignorarRotaAoFechar = true;
+      fecharModal();
+    }
+  });
 
   /* ---------- FAQ ---------- */
   $$(".faq-q").forEach(function (botao) {
@@ -724,5 +799,10 @@
   } catch (e) {
     parametroMod = null;
   }
-  if (parametroMod) abrirModal(parametroMod);
+  var modDaRota = modDaRotaAtual();
+  if (modDaRota) {
+    abrirModal(modDaRota.id, { skipUrl: true });
+  } else if (parametroMod) {
+    abrirModal(parametroMod, { replaceUrl: true });
+  }
 })();
