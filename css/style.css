@@ -1659,6 +1659,38 @@ body.modal-open {
   padding: calc(var(--header-h) + 40px) 0 56px;
 }
 
+.route-loading {
+  display: none;
+  min-height: 320px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--muted);
+}
+
+.route-pending .route-loading {
+  display: flex;
+}
+
+.route-pending .error-card {
+  display: none;
+}
+
+.route-loading__indicator {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: routeLoading .7s linear infinite;
+}
+
+@keyframes routeLoading {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .error-card {
   max-width: 620px;
   margin-inline: auto;
