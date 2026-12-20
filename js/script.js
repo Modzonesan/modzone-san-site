@@ -70,23 +70,24 @@
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
   }
 
-  function limparFragmentoAncora() {
+  function normalizarUrlDaPagina() {
     var hash = window.location.hash;
-    if (!hash || hash === "#") return;
+    var fragmento = hash;
 
-    var id;
-    try {
-      id = decodeURIComponent(hash.slice(1));
-    } catch (e) {
-      return;
+    if (hash && hash !== "#") {
+      var id;
+      try {
+        id = decodeURIComponent(hash.slice(1));
+      } catch (e) {
+        id = null;
+      }
+      if (id && document.getElementById(id)) fragmento = "";
     }
-    if (!document.getElementById(id)) return;
 
-    window.history.replaceState(
-      window.history.state,
-      "",
-      window.location.pathname + window.location.search
-    );
+    var caminho = window.location.pathname.replace(/\/index\.html$/i, "/");
+    if (caminho === window.location.pathname && fragmento === hash) return;
+
+    window.history.replaceState(window.history.state, "", caminho + window.location.search + fragmento);
   }
 
   document.addEventListener("click", function (e) {
@@ -103,7 +104,7 @@
     if (!alvo) return;
 
     e.preventDefault();
-    limparFragmentoAncora();
+    normalizarUrlDaPagina();
 
     if (link.classList.contains("skip-link")) {
       alvo.focus({ preventScroll: true });
@@ -114,7 +115,7 @@
       alvo.scrollIntoView({ behavior: behaviorScroll(), block: "start" });
     }
   });
-  limparFragmentoAncora();
+  normalizarUrlDaPagina();
 
   /* ---------- Ícones (apenas UI) ---------- */
   var iconArrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -761,7 +762,7 @@
   }
 
   window.addEventListener("popstate", function () {
-    limparFragmentoAncora();
+    normalizarUrlDaPagina();
     var mod = modDaRotaAtual();
     if (mod) {
       rotaCriadaPelaModal = false;
