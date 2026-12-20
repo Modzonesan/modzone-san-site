@@ -837,7 +837,7 @@ svg {
 
 .mods-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 24px;
 }
 
@@ -1732,7 +1732,7 @@ body.modal-open {
     top: 100%;
     left: 0;
     right: 0;
-    display: none;
+    display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 2px;
@@ -1741,10 +1741,18 @@ body.modal-open {
     border-bottom: 1px solid var(--border);
     background: var(--surface);
     box-shadow: 0 24px 40px -20px rgba(0, 0, 0, .6);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
   }
 
   .main-nav.is-open {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
   }
 
   .nav-link {
@@ -1868,12 +1876,18 @@ body.modal-open {
 
   .hero-stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .hero-stat span {
+    font-size: .5rem;
+    letter-spacing: .04em;
   }
 
   .modal {
     --modal-max: 92vh;
+    --modal-max: 92dvh;
     width: calc(100vw - 20px);
   }
 
@@ -1938,6 +1952,63 @@ body.modal-open {
   .icon-btn {
     width: 36px;
     height: 36px;
+  }
+}
+
+@media (max-width: 760px) {
+  html body {
+    background-attachment: scroll;
+  }
+}
+
+@media (hover: none) {
+  .btn-primary:hover {
+    background: var(--accent);
+    transform: none;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+    transform: none;
+  }
+
+  .icon-btn:hover {
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  .nav-link:hover {
+    color: var(--muted);
+    background: transparent;
+  }
+
+  .chip:hover {
+    border-color: var(--border);
+    color: var(--muted);
+  }
+
+  .mod-card:hover {
+    transform: none;
+    border-color: var(--border);
+    box-shadow: none;
+  }
+
+  .mod-card:hover .card-foot {
+    color: var(--muted);
+  }
+
+  .mod-card:hover .card-foot svg {
+    transform: none;
+  }
+
+  .credit-row:hover {
+    background: transparent;
+  }
+
+  .footer-social a:hover {
+    color: var(--muted);
+    border-color: var(--border);
   }
 }
 
