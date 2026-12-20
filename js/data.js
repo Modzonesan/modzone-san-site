@@ -6,7 +6,6 @@
 window.MODZONE = {
   site: {
     nome: "ModZone SAn",
-    discord: "https://discord.com/",
     youtube: "https://www.youtube.com/",
     email: "contato@modzonesan.dev",
     versao: "1.0.0",
