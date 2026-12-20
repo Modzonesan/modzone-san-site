@@ -28,7 +28,7 @@ window.MODZONE = {
       categoria: "scripts",
       versao: "1.0",
       compatibilidade: "PC",
-      capa: "./img/motoapp-brasil.jpg",
+      capa: "./img/motoapp-brasil.jpg?v=1280",
       resumo: "Sistema de corridas de moto com embarques, destinos, pagamento por distância e embarque automático.",
       descricao: "Mod de corridas de moto para GTA San Andreas. A imagem informa 76 locais de embarque, 117 destinos, pagamento por distância e embarque automático.",
       requisitos: ["GTA San Andreas para PC"],
