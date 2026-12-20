@@ -70,6 +70,52 @@
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
   }
 
+  function limparFragmentoAncora() {
+    var hash = window.location.hash;
+    if (!hash || hash === "#") return;
+
+    var id;
+    try {
+      id = decodeURIComponent(hash.slice(1));
+    } catch (e) {
+      return;
+    }
+    if (!document.getElementById(id)) return;
+
+    window.history.replaceState(
+      window.history.state,
+      "",
+      window.location.pathname + window.location.search
+    );
+  }
+
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+
+    var id;
+    try {
+      id = decodeURIComponent(link.getAttribute("href").slice(1));
+    } catch (error) {
+      return;
+    }
+    var alvo = document.getElementById(id);
+    if (!alvo) return;
+
+    e.preventDefault();
+    limparFragmentoAncora();
+
+    if (link.classList.contains("skip-link")) {
+      alvo.focus({ preventScroll: true });
+    }
+    if (alvo.id === "topo") {
+      window.scrollTo({ top: 0, behavior: behaviorScroll() });
+    } else {
+      alvo.scrollIntoView({ behavior: behaviorScroll(), block: "start" });
+    }
+  });
+  limparFragmentoAncora();
+
   /* ---------- Ícones (apenas UI) ---------- */
   var iconArrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var iconClose = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
@@ -706,7 +752,7 @@
         rotaCriadaPelaModal = false;
         window.history.back();
       } else if (modDaRotaAtual()) {
-        window.history.replaceState({}, "", baseDoSite() + "#catalogo");
+        window.history.replaceState({}, "", baseDoSite());
       }
       if (ultimoFoco && typeof ultimoFoco.focus === "function") {
         ultimoFoco.focus();
@@ -715,6 +761,7 @@
   }
 
   window.addEventListener("popstate", function () {
+    limparFragmentoAncora();
     var mod = modDaRotaAtual();
     if (mod) {
       rotaCriadaPelaModal = false;
