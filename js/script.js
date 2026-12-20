@@ -227,6 +227,9 @@
 
     grid.innerHTML = lista.map(function (mod, index) {
       var cat = categoriaPorId(mod.categoria);
+      var tamanho = mod.tamanho
+        ? '<span class="meta-dot" aria-hidden="true"></span><span class="meta-item">' + escapeHtml(mod.tamanho) + "</span>"
+        : "";
       return '<article class="mod-card" role="button" tabindex="0" data-id="' + escapeHtml(mod.id) + '" style="--i:' + Math.min(index, 8) + '" aria-label="Ver detalhes de ' + escapeHtml(mod.nome) + '">' +
         '<div class="card-cover">' + coverMarkup(mod) + "</div>" +
         '<div class="card-body">' +
@@ -238,8 +241,7 @@
           '<p class="card-resumo">' + escapeHtml(mod.resumo) + "</p>" +
           '<div class="card-meta">' +
             '<span class="meta-item">v' + escapeHtml(mod.versao) + "</span>" +
-            '<span class="meta-dot" aria-hidden="true"></span>' +
-            '<span class="meta-item">' + escapeHtml(mod.tamanho) + "</span>" +
+            tamanho +
             '<span class="badge badge-compat">' + escapeHtml(mod.compatibilidade) + "</span>" +
           "</div>" +
           '<div class="card-foot"><span>Ver detalhes</span>' + iconArrow + "</div>" +
@@ -467,6 +469,21 @@
     var cat = categoriaPorId(mod.categoria);
     var requisitos = mod.requisitos || [];
     var instalacao = mod.instalacao || [];
+    var detalhes = "";
+    if (requisitos.length || instalacao.length) {
+      detalhes = '<div class="modal-grid">' +
+        (requisitos.length
+          ? '<div class="modal-col"><h4>Requisitos</h4><ul class="req-list">' + requisitos.map(function (item) {
+            return "<li>" + escapeHtml(item) + "</li>";
+          }).join("") + "</ul></div>"
+          : "") +
+        (instalacao.length
+          ? '<div class="modal-col"><h4>Como instalar</h4><ol class="install-steps">' + instalacao.map(function (passo) {
+            return "<li>" + escapeHtml(passo) + "</li>";
+          }).join("") + "</ol></div>"
+          : "") +
+        "</div>";
+    }
     ultimoFoco = document.activeElement;
     modAtual = mod;
 
@@ -483,30 +500,18 @@
           "</div>" +
           '<div class="modal-meta">' +
             '<span class="meta-box"><span>Versão</span><strong>v' + escapeHtml(mod.versao) + "</strong></span>" +
-            '<span class="meta-box"><span>Tamanho</span><strong>' + escapeHtml(mod.tamanho) + "</strong></span>" +
+            (mod.tamanho ? '<span class="meta-box"><span>Tamanho</span><strong>' + escapeHtml(mod.tamanho) + "</strong></span>" : "") +
             '<span class="meta-box"><span>Compatibilidade</span><strong>' + escapeHtml(mod.compatibilidade) + "</strong></span>" +
           "</div>" +
           '<p class="modal-desc">' + escapeHtml(mod.descricao) + "</p>" +
-          '<div class="modal-grid">' +
-            '<div class="modal-col">' +
-              "<h4>Requisitos</h4>" +
-              '<ul class="req-list">' + requisitos.map(function (item) {
-                return "<li>" + escapeHtml(item) + "</li>";
-              }).join("") + "</ul>" +
-            "</div>" +
-            '<div class="modal-col">' +
-              "<h4>Como instalar</h4>" +
-              '<ol class="install-steps">' + instalacao.map(function (passo) {
-                return "<li>" + escapeHtml(passo) + "</li>";
-              }).join("") + "</ol>" +
-            "</div>" +
-          "</div>" +
+          detalhes +
           '<div class="modal-actions">' +
-            '<button class="btn btn-primary" type="button" data-download>' + iconDownload + " Baixar mod (.zip)</button>" +
+            '<button class="btn btn-primary" type="button" data-download>' + iconDownload +
+              (mod.download && /^https?:\/\//i.test(mod.download) ? " Abrir download" : " Baixar mod (.zip)") + "</button>" +
             '<button class="btn btn-ghost btn-sm" type="button" data-compartilhar>Copiar link</button>' +
             '<p class="modal-note">' + (mod.download
-              ? "Arquivo de exemplo. Confirme o crédito do autor antes de redistribuir."
-              : "Download de demonstração: adicione a URL do .zip no campo “download” de js/data.js.") + "</p>" +
+              ? "O link de download será aberto em outra aba."
+              : "Link de download não disponível.") + "</p>" +
           "</div>" +
         "</div>" +
       "</div>";
@@ -551,14 +556,22 @@
     if (mod.download) {
       var link = document.createElement("a");
       link.href = mod.download;
-      link.download = mod.id + ".zip";
-      link.rel = "noopener";
+      var externo = /^https?:\/\//i.test(mod.download);
+      if (externo) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      } else {
+        link.download = mod.id + ".zip";
+        link.rel = "noopener";
+      }
       document.body.appendChild(link);
       link.click();
       link.remove();
-      if (nota) nota.textContent = "Download iniciado: " + mod.nome;
+      if (nota) nota.textContent = externo
+        ? "Link de download aberto em outra aba."
+        : "Download iniciado: " + mod.nome;
     } else if (nota) {
-      nota.textContent = "Download de demonstração: adicione a URL do .zip no campo “download” de js/data.js.";
+      nota.textContent = "Link de download não disponível.";
     }
   }
 
