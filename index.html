@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ModZone SAn — Mods Brasileiros para GTA San Andreas</title>
+  <meta name="description" content="Mods, mapas, carros, skins, scripts e som criados por brasileiros para GTA San Andreas (PC). Explore o catálogo, siga os tutoriais e entre para a comunidade.">
+  <meta name="theme-color" content="#0b0c10">
+  <meta property="og:title" content="ModZone SAn — Mods Brasileiros para GTA San Andreas">
+  <meta property="og:description" content="Mods brasileiros para GTA San Andreas (PC): mapas, carros, skins, scripts e áudio.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="./img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" defer></script>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header" id="topo">
+    <div class="header-inner wrap">
+      <a class="brand" href="#inicio" aria-label="ModZone SAn — início">
+        <span class="brand-mark" aria-hidden="true">MZ</span>
+        <span>ModZone <em>SAn</em></span>
+      </a>
+
+      <nav class="main-nav" id="menu" aria-label="Navegação principal">
+        <a class="nav-link is-active" href="#inicio">Início</a>
+        <a class="nav-link" href="#catalogo">Catálogo</a>
+        <a class="nav-link" href="#tutoriais">Tutoriais</a>
+        <a class="nav-link" href="#sobre">Sobre</a>
+      </nav>
+
+      <div class="search" id="busca-wrap" role="search">
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.6-3.6"></path>
+          </svg>
+          <input id="busca" type="search" placeholder="Buscar mod, categoria..." aria-label="Buscar mods" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </div>
+        <div class="search-results" id="busca-resultados" aria-live="polite" hidden></div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Comunidade brasileira</p>
+          <h1 class="hero-title">Mods brasileiros para <span class="accent">GTA San Andreas</span></h1>
+          <p class="hero-desc">Mapas, carros, skins, scripts e som criados por brasileiros para a versão PC. Um catálogo organizado, com requisitos e tutorial de instalação.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalogo">
+              Explorar mods
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="https://discord.com/" data-link="discord" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 9 9 0 0 1-4-.9L3 21l2.1-5.2A8.3 8.3 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"></path>
+                <circle cx="8.5" cy="11.5" r="1" fill="currentColor" stroke="none"></circle>
+                <circle cx="12" cy="11.5" r="1" fill="currentColor" stroke="none"></circle>
+                <circle cx="15.5" cy="11.5" r="1" fill="currentColor" stroke="none"></circle>
+              </svg>
+              Entrar no Discord
+            </a>
+          </div>
+
+          <div class="hero-stats" aria-label="Números do projeto">
+            <div class="hero-stat">
+              <strong id="stat-mods">12</strong>
+              <span>mods</span>
+            </div>
+            <div class="hero-stat">
+              <strong id="stat-categorias">5</strong>
+              <span>categorias</span>
+            </div>
+            <div class="hero-stat">
+              <strong>PC</strong>
+              <span>compatibilidade</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <article class="feature-card" aria-labelledby="feature-titulo">
+            <div class="feature-media" id="feature-media">
+              <div class="cover-placeholder" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <circle cx="9" cy="10" r="1.5"></circle>
+                  <path d="m4 18 5-5 4 4 3-3 4 4"></path>
+                </svg>
+                <span>Imagem 16:9</span>
+              </div>
+              <!-- Para usar ./img/hero.webp: preencha site.heroImage em js/data.js -->
+            </div>
+            <div class="feature-body">
+              <div class="feature-top">
+                <span class="badge badge-accent">Em destaque</span>
+                <span class="mono" id="feature-categoria">Mapas &amp; Favelas</span>
+              </div>
+              <h2 class="feature-title" id="feature-titulo">Favela Los Santos</h2>
+              <p class="feature-desc" id="feature-resumo">Substitui as ruas de Los Santos por uma favela densa, com becos, telhados e palmeiras.</p>
+              <div class="feature-footer">
+                <span class="mono" id="feature-meta">v1.2.0 · 48,6 MB</span>
+                <button class="btn btn-ghost btn-sm" id="feature-botao" type="button">Ver detalhes</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section class="section catalogo" id="catalogo">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Catálogo</p>
+          <h2 class="section-title">Encontre seu próximo mod</h2>
+          <p class="section-desc">Mods testados na versão PC. Clique em um card para ver requisitos, instalação e download.</p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="chips" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+          <div class="toolbar-right">
+            <label class="sort-label" for="ordenar">Ordenar</label>
+            <div class="select-wrap">
+              <select id="ordenar">
+                <option value="destaques">Destaques</option>
+                <option value="nome">Nome (A–Z)</option>
+                <option value="versao">Versão</option>
+                <option value="tamanho">Tamanho</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <p class="results-count" id="resultados-count" aria-live="polite"></p>
+          <button class="clear-btn" id="limpar-filtros" type="button" hidden>Limpar filtros</button>
+        </div>
+
+        <noscript>
+          <p class="section-desc">Ative o JavaScript para carregar o catálogo de mods.</p>
+        </noscript>
+
+        <div class="mods-grid" id="mods-grid"></div>
+
+        <div class="empty" id="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.6-3.6"></path>
+          </svg>
+          <h3>Nenhum mod encontrado</h3>
+          <p>Tente outra busca ou limpe os filtros para ver todo o catálogo.</p>
+          <button class="btn btn-primary btn-sm" id="empty-clear" type="button">Limpar filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TUTORIAIS -->
+    <section class="section tutoriais" id="tutoriais">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Tutoriais</p>
+          <h2 class="section-title">Instale em 3 passos</h2>
+          <p class="section-desc">Sem complicação: prepare o jogo, instale as ferramentas e pronto.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">Passo 01</span>
+            <h3>Prepare o jogo</h3>
+            <p>Faça uma cópia de segurança da pasta do GTA San Andreas e confirme que a versão PC está funcionando.</p>
+            <ul class="step-list">
+              <li>Backup da pasta do jogo</li>
+              <li>GTA SA v1.0 (PC)</li>
+            </ul>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">Passo 02</span>
+            <h3>Instale as ferramentas</h3>
+            <p>Extraia o ModLoader na pasta do jogo e instale o CLEO 4 para rodar scripts.</p>
+            <ul class="step-list">
+              <li>ModLoader 0.38+</li>
+              <li>CLEO 4.4</li>
+            </ul>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">Passo 03</span>
+            <h3>Ative os mods</h3>
+            <p>Copie o mod para a pasta do jogo e ligue a troca de arquivos no ModLoader. Pronto para jogar.</p>
+            <ul class="step-list">
+              <li>Ative no ModLoader</li>
+              <li>Teste sem mods antes</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="notice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.3 3.9 2.5 17.4A2 2 0 0 0 4.2 20.5h15.6a2 2 0 0 0 1.7-3.1L13.7 3.9a2 2 0 0 0-3.4 0Z"></path>
+            <path d="M12 9v4M12 17h.01"></path>
+          </svg>
+          <div>
+            <strong>Aviso importante</strong>
+            <p>Mods podem conflitar entre si. Faça backup antes de instalar e teste os mods um por um. Este catálogo é para a versão PC do GTA San Andreas.</p>
+          </div>
+        </div>
+
+        <div class="faq">
+          <h3 class="faq-title">Perguntas frequentes</h3>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-1">
+              <span>Preciso pagar por algum mod?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+            </button>
+            <div class="faq-a" id="faq-1">
+              <div><p>Não. O catálogo é aberto e gratuito. Se um autor cobrar, ele deve informar isso antes do download.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-2">
+              <span>Funciona no GTA San Andreas de celular?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+            </button>
+            <div class="faq-a" id="faq-2">
+              <div><p>Não. O ModLoader, o CLEO e o MoonLoader são para a versão PC. Este site foca apenas na versão PC do jogo.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3">
+              <span>Como sei se um mod está atualizado?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+            </button>
+            <div class="faq-a" id="faq-3">
+              <div><p>A versão aparece no card e no modal. Se o mod não tiver uma versão recente, vale testar em um save de backup.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-4">
+              <span>Como contribuir com o projeto?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+            </button>
+            <div class="faq-a" id="faq-4">
+              <div><p>Envie o mod com nome, categoria, versão e capa para a comunidade. O README explica como adicionar um item no js/data.js.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE / CRÉDITOS -->
+    <section class="section sobre" id="sobre">
+      <div class="wrap about-grid">
+        <div class="about-text">
+          <p class="eyebrow">Sobre</p>
+          <h2 class="section-title">Feito no Brasil, para o Brasil</h2>
+          <p>O ModZone SAn é um projeto da comunidade brasileira para organizar mods de GTA San Andreas (PC) em um só lugar. A ideia é facilitar o acesso a mapas, carros, skins, scripts e som criados por brasileiros.</p>
+          <p>Todos os mods do catálogo são de seus respectivos autores. Aqui, o objetivo é dar contexto: versão, requisitos, passo a passo e um aviso claro sobre backups antes de instalar.</p>
+          <p class="fineprint">Projeto de fãs, sem afiliação com a Rockstar Games. GTA San Andreas é marca registrada da Rockstar Games. Use os mods por sua conta e risco e faça backup antes.</p>
+        </div>
+
+        <aside class="credits-card" aria-label="Créditos e links úteis">
+          <div class="credits-head">
+            <h3>Créditos &amp; links</h3>
+            <span class="mono">v1.0</span>
+          </div>
+          <a class="credit-row" href="https://github.com/thelink2012/modloader" target="_blank" rel="noopener noreferrer">
+            <span class="credit-name">ModLoader <span>Ferramenta de mods</span></span>
+            <svg class="credit-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+          <a class="credit-row" href="https://cleo.sannybuilder.com/" target="_blank" rel="noopener noreferrer">
+            <span class="credit-name">CLEO <span>Scripts para o jogo</span></span>
+            <svg class="credit-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+          <a class="credit-row" href="https://gtaforums.com/topic/890987-moonloader/" target="_blank" rel="noopener noreferrer">
+            <span class="credit-name">MoonLoader <span>Scripts em Lua</span></span>
+            <svg class="credit-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+          <a class="credit-row" href="https://store.steampowered.com/app/12120/Grand_Theft_Auto_San_Andreas/" target="_blank" rel="noopener noreferrer">
+            <span class="credit-name">GTA San Andreas <span>Versão para PC</span></span>
+            <svg class="credit-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+          <a class="credit-row" href="./README.md" target="_blank" rel="noopener noreferrer">
+            <span class="credit-name">README do projeto <span>Como adicionar mods</span></span>
+            <svg class="credit-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#inicio" aria-label="ModZone SAn — início">
+            <span class="brand-mark" aria-hidden="true">MZ</span>
+            <span>ModZone <em>SAn</em></span>
+          </a>
+          <p>Mods brasileiros para GTA San Andreas. Feito por fãs, para fãs.</p>
+          <div class="footer-social">
+            <a href="https://discord.com/" data-link="discord" target="_blank" rel="noopener noreferrer" aria-label="Discord da comunidade">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 9 9 0 0 1-4-.9L3 21l2.1-5.2A8.3 8.3 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"></path>
+                <circle cx="8.5" cy="11.5" r="1" fill="currentColor" stroke="none"></circle>
+                <circle cx="12" cy="11.5" r="1" fill="currentColor" stroke="none"></circle>
+                <circle cx="15.5" cy="11.5" r="1" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </a>
+            <a href="https://www.youtube.com/" data-link="youtube" target="_blank" rel="noopener noreferrer" aria-label="YouTube da comunidade">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect>
+                <path d="m10.5 9.5 4.5 2.5-4.5 2.5Z" fill="currentColor" stroke="none"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul class="footer-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#tutoriais">Tutoriais</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Links úteis</h4>
+          <ul class="footer-links">
+            <li><a href="https://github.com/thelink2012/modloader" target="_blank" rel="noopener noreferrer">ModLoader</a></li>
+            <li><a href="https://cleo.sannybuilder.com/" target="_blank" rel="noopener noreferrer">CLEO</a></li>
+            <li><a href="https://gtaforums.com/topic/890987-moonloader/" target="_blank" rel="noopener noreferrer">MoonLoader</a></li>
+            <li><a href="https://store.steampowered.com/app/12120/Grand_Theft_Auto_San_Andreas/" target="_blank" rel="noopener noreferrer">GTA San Andreas</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Comunidade</h4>
+          <ul class="footer-links">
+            <li><a href="https://discord.com/" data-link="discord" target="_blank" rel="noopener noreferrer">Discord</a></li>
+            <li><a href="https://www.youtube.com/" data-link="youtube" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="./README.md" target="_blank" rel="noopener noreferrer">README</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="ano-atual">2026</span> ModZone SAn — feito no Brasil</p>
+        <p>GTA San Andreas é marca da Rockstar Games. Projeto não oficial.</p>
+        <a href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="voltar-topo" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M6 11l6-6 6 6"></path>
+    </svg>
+  </button>
+
+  <dialog class="modal" id="modal" aria-labelledby="modal-titulo">
+    <div id="modal-conteudo"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página não encontrada — ModZone SAn</title>
+  <meta name="description" content="O endereço procurado não foi encontrado no ModZone SAn.">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="./img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" defer></script>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="error-page">
+  <header class="site-header" id="topo">
+    <div class="header-inner wrap">
+      <a class="brand" href="./index.html" aria-label="ModZone SAn — início">
+        <span class="brand-mark" aria-hidden="true">MZ</span>
+        <span>ModZone <em>SAn</em></span>
+      </a>
+    </div>
+  </header>
+
+  <main class="error-main">
+    <div class="wrap">
+      <div class="error-card">
+        <p class="eyebrow">Erro 404</p>
+        <div class="error-code" aria-hidden="true">404</div>
+        <h1>Essa rua não existe em San Andreas</h1>
+        <p>O endereço que você procurou não foi encontrado. Volte para o início ou explore o catálogo de mods.</p>
+        <div class="error-actions">
+          <a class="btn btn-primary" href="./index.html">
+            Voltar à página inicial
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+          <a class="btn btn-ghost" href="./index.html#catalogo">Ver catálogo</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-bottom footer-bottom--tight">
+        <p>© <span id="ano-404">2026</span> ModZone SAn — feito no Brasil</p>
+        <a href="./index.html">Ir para o início ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var ano = document.getElementById("ano-404");
+      if (ano) ano.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
