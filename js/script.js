@@ -162,8 +162,12 @@
   var grid = $("#mods-grid");
   var filtros = $("#filtros");
   var resultadosCount = $("#resultados-count");
+  var resultsBar = $(".results-bar");
+  var catalogToolbar = $(".catalog-toolbar");
   var limparBtn = $("#limpar-filtros");
   var emptyState = $("#empty-state");
+  var emptyTitle = $("#empty-state h3");
+  var emptyDescription = $("#empty-state p");
   var emptyClear = $("#empty-clear");
   var ordenacao = $("#ordenar");
   var buscaInput = $("#busca");
@@ -218,6 +222,7 @@
     if (!grid) return;
 
     var lista = modsFiltrados();
+    var catalogoVazio = mods.length === 0;
     grid.classList.toggle("no-anim", animar === false);
 
     grid.innerHTML = lista.map(function (mod, index) {
@@ -242,13 +247,23 @@
       "</article>";
     }).join("");
 
-    if (resultadosCount) {
+    if (resultadosCount && !catalogoVazio) {
       var texto = "<strong>" + lista.length + "</strong> " + (lista.length === 1 ? "mod encontrado" : "mods encontrados");
       if (estado.busca.trim()) texto += " para “" + escapeHtml(estado.busca.trim()) + "”";
       resultadosCount.innerHTML = texto;
     }
 
-    if (limparBtn) limparBtn.hidden = !(estado.categoria !== "todos" || estado.busca.trim() !== "");
+    if (resultadosCount && catalogoVazio) resultadosCount.textContent = "";
+    if (resultsBar) resultsBar.hidden = catalogoVazio;
+    if (catalogToolbar) catalogToolbar.hidden = catalogoVazio;
+    if (emptyTitle) emptyTitle.textContent = catalogoVazio ? "Nenhum mod cadastrado ainda" : "Nenhum mod encontrado";
+    if (emptyDescription) {
+      emptyDescription.textContent = catalogoVazio
+        ? "Estamos preparando o catálogo. Os mods serão adicionados aqui em breve."
+        : "Tente outra busca ou limpe os filtros para ver todo o catálogo.";
+    }
+    if (emptyClear) emptyClear.hidden = catalogoVazio;
+    if (limparBtn) limparBtn.hidden = catalogoVazio || !(estado.categoria !== "todos" || estado.busca.trim() !== "");
     if (emptyState) emptyState.classList.toggle("is-visible", lista.length === 0);
     grid.hidden = lista.length === 0;
   }
@@ -642,6 +657,10 @@
   if (ano) ano.textContent = new Date().getFullYear();
 
   var featured = mods.filter(function (mod) { return mod.destaque; })[0] || mods[0];
+  var heroGrid = $(".hero-grid");
+  var featureVisual = $(".hero-visual");
+  if (heroGrid) heroGrid.classList.toggle("is-empty", !featured);
+  if (featureVisual) featureVisual.hidden = !featured;
 
   if (featured) {
     var featureCat = $("#feature-categoria");
