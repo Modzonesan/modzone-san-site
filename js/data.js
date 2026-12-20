@@ -24,6 +24,7 @@ window.MODZONE = {
   mods: [
     {
       id: "motoapp-brasil",
+      slug: "motoapp",
       nome: "MotoApp Brasil",
       categoria: "scripts",
       versao: "1.0",
