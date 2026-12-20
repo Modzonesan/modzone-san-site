@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css?v=87e1cd3">
+  <link rel="stylesheet" href="./css/style.css?v=direct-route-loader">
 </head>
-<body class="error-page">
+<body class="error-page route-pending">
   <header class="site-header" id="topo">
     <div class="header-inner wrap">
       <a class="brand" href="./index.html" aria-label="ModZone SAn — início">
@@ -25,6 +25,10 @@
 
   <main class="error-main">
     <div class="wrap">
+      <div class="route-loading" role="status">
+        <span class="route-loading__indicator" aria-hidden="true"></span>
+        <span>Carregando mod...</span>
+      </div>
       <div class="error-card">
         <p class="eyebrow">Erro 404</p>
         <div class="error-code" aria-hidden="true">404</div>
@@ -60,6 +64,11 @@
   </script>
   <script>
     (function () {
+      var body = document.body;
+      function mostrarErro404() {
+        body.classList.remove("route-pending");
+      }
+
       var partes = window.location.pathname.split("/").filter(Boolean);
       var basePath;
       var slug;
@@ -71,26 +80,29 @@
         basePath = "/";
         slug = partes[0];
       } else {
+        mostrarErro404();
         return;
       }
 
       try {
         slug = decodeURIComponent(slug).toLowerCase();
       } catch (e) {
+        mostrarErro404();
         return;
       }
 
       fetch(window.location.origin + basePath + "index.html")
         .then(function (response) {
-          if (!response.ok) return null;
+          if (!response.ok) throw new Error("Não foi possível carregar o catálogo.");
           return response.text();
         })
         .then(function (html) {
-          if (!html) return;
-
           var pagina = new DOMParser().parseFromString(html, "text/html");
           var scriptDados = pagina.querySelector('script[src*="js/data.js"]');
-          if (!scriptDados) return;
+          if (!scriptDados) {
+            mostrarErro404();
+            return;
+          }
 
           var loader = document.createElement("script");
           loader.src = new URL(scriptDados.getAttribute("src"), window.location.origin + basePath).href;
@@ -99,7 +111,10 @@
             var existe = Array.isArray(mods) && mods.some(function (mod) {
               return String(mod.slug || mod.id).toLowerCase() === slug;
             });
-            if (!existe) return;
+            if (!existe) {
+              mostrarErro404();
+              return;
+            }
 
             html = html.replace(/<head([^>]*)>/i, function (head) {
               return head + '<base href="' + basePath + '">';
@@ -109,11 +124,13 @@
             document.close();
           };
           loader.onerror = function () {
+            mostrarErro404();
             console.error("ModZone: não foi possível carregar os dados do catálogo.");
           };
           document.head.appendChild(loader);
         })
         .catch(function (error) {
+          mostrarErro404();
           console.error("ModZone: não foi possível carregar a página do catálogo.", error);
         });
     })();
