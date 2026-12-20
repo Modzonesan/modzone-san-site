@@ -227,6 +227,9 @@
 
     grid.innerHTML = lista.map(function (mod, index) {
       var cat = categoriaPorId(mod.categoria);
+      var versao = mod.versao
+        ? '<span class="meta-item">v' + escapeHtml(mod.versao) + "</span>"
+        : "";
       var tamanho = mod.tamanho
         ? '<span class="meta-dot" aria-hidden="true"></span><span class="meta-item">' + escapeHtml(mod.tamanho) + "</span>"
         : "";
@@ -240,7 +243,7 @@
           '<h3 class="card-title">' + escapeHtml(mod.nome) + "</h3>" +
           '<p class="card-resumo">' + escapeHtml(mod.resumo) + "</p>" +
           '<div class="card-meta">' +
-            '<span class="meta-item">v' + escapeHtml(mod.versao) + "</span>" +
+            versao +
             tamanho +
             '<span class="badge badge-compat">' + escapeHtml(mod.compatibilidade) + "</span>" +
           "</div>" +
@@ -484,6 +487,10 @@
           : "") +
         "</div>";
     }
+    var linkDownloadDisponivel = typeof mod.download === "string" && /^https?:\/\//i.test(mod.download);
+    var credito = mod.autor
+      ? '<p class="modal-credit">Crédito: ' + escapeHtml(mod.autor) + "</p>"
+      : "";
     ultimoFoco = document.activeElement;
     modAtual = mod;
 
@@ -499,19 +506,21 @@
             '<h3 class="modal-title" id="modal-titulo">' + escapeHtml(mod.nome) + "</h3>" +
           "</div>" +
           '<div class="modal-meta">' +
-            '<span class="meta-box"><span>Versão</span><strong>v' + escapeHtml(mod.versao) + "</strong></span>" +
+            (mod.versao ? '<span class="meta-box"><span>Versão</span><strong>v' + escapeHtml(mod.versao) + "</strong></span>" : "") +
             (mod.tamanho ? '<span class="meta-box"><span>Tamanho</span><strong>' + escapeHtml(mod.tamanho) + "</strong></span>" : "") +
             '<span class="meta-box"><span>Compatibilidade</span><strong>' + escapeHtml(mod.compatibilidade) + "</strong></span>" +
           "</div>" +
           '<p class="modal-desc">' + escapeHtml(mod.descricao) + "</p>" +
+          credito +
           detalhes +
           '<div class="modal-actions">' +
-            '<button class="btn btn-primary" type="button" data-download>' + iconDownload +
-              (mod.download && /^https?:\/\//i.test(mod.download) ? " Abrir download" : " Baixar mod (.zip)") + "</button>" +
+            (linkDownloadDisponivel
+              ? '<button class="btn btn-primary" type="button" data-download>' + iconDownload + " Abrir download</button>"
+              : "") +
             '<button class="btn btn-ghost btn-sm" type="button" data-compartilhar>Copiar link</button>' +
-            '<p class="modal-note">' + (mod.download
+            '<p class="modal-note">' + (linkDownloadDisponivel
               ? "O link de download será aberto em outra aba."
-              : "Link de download não disponível.") + "</p>" +
+              : "Link de download ainda não disponível.") + "</p>" +
           "</div>" +
         "</div>" +
       "</div>";
@@ -686,7 +695,12 @@
     if (featureCat) featureCat.textContent = categoriaPorId(featured.categoria).nome;
     if (featureTitle) featureTitle.textContent = featured.nome;
     if (featureResumo) featureResumo.textContent = featured.resumo;
-    if (featureMeta) featureMeta.textContent = "v" + featured.versao + " · " + featured.tamanho;
+    if (featureMeta) {
+      featureMeta.textContent = [
+        featured.versao ? "v" + featured.versao : "",
+        featured.tamanho || featured.compatibilidade || ""
+      ].filter(Boolean).join(" · ");
+    }
 
     if (featureMedia && featureImage) {
       featureMedia.innerHTML = '<img src="' + escapeHtml(featureImage) + '" alt="Imagem em destaque de ' + escapeHtml(featured.nome) + '">';

@@ -1132,6 +1132,13 @@ body.modal-open {
   line-height: 1.7;
 }
 
+.modal-credit {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  color: var(--muted);
+}
+
 .modal-grid {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
